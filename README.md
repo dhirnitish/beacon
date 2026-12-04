@@ -7,7 +7,7 @@ If you use Apple’s built-in **Universal Control** to share a **Logitech MX Mas
 - **Single ~100-line native Swift utility** (zero third-party dependencies, builds locally with `swiftc`)
 - **Keeps 100% native Universal Control** — seamless screen-edge switching, Apple Magic Keyboard sharing, and full multi-finger Magic Trackpad gestures (Mission Control, App Exposé, Space swipes)
 - **No need for Logi Options+ Flow** (which cannot move an Apple Magic Keyboard or Magic Trackpad), **no Synergy/Deskflow** (which lose native Mac trackpad gestures and conflict with Logi Options+ buttons), and **no hardware KVM button**
-- **Runs silently in the background** as a lightweight user LaunchAgent (~0.1s CPU per 30 minutes) and restarts automatically after reboots
+- **Runs silently in the background** as a lightweight user LaunchAgent (~0.1s CPU per 30 minutes), automatically pauses on display sleep / screen lock / system sleep, and restarts automatically after reboots
 
 ---
 
@@ -132,6 +132,9 @@ Logi Options+ Flow only switches Logitech devices — if you use an **Apple Magi
 
 **Why not Deskflow, Synergy, or ShareMouse?**  
 Software KVMs over LAN/Thunderbolt cannot reliably pass macOS 3- and 4-finger Magic Trackpad gestures (Mission Control, App Exposé, Space switching) to the remote Mac, and Logi Options+ button remappings can conflict with them (such as the Deskflow double-cursor bug).
+
+**Does Beacon prevent my Mac from going to sleep?**  
+No. Beacon holds zero power or sleep assertions, runs as a `Background` LaunchAgent, and automatically pauses all BLE pulsing whenever your display sleeps, the screen locks, or the Mac enters sleep (`NSWorkspace` + `com.apple.screenIsLocked`). It immediately resumes pulsing the instant you wake or unlock the Mac.
 
 **Does this affect Bluetooth audio (AirPods) or battery life?**  
 Beacon only advertises a tiny 16-bit UUID packet for 0.5 seconds every 8 seconds and uses ~0.1 seconds of CPU per 30 minutes. In multi-hour dual-Mac captures with AirPods Pro, Magic Keyboard, Magic Trackpad, and MX Master 3 all active, zero local Bluetooth disconnects occurred.

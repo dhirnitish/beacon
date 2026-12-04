@@ -45,7 +45,7 @@ cat > "$APP_DIR/Contents/Info.plist" << 'EOF'
 </plist>
 EOF
 
-swiftc -O -framework CoreBluetooth -framework Foundation \
+swiftc -O -framework AppKit -framework CoreBluetooth -framework Foundation \
   "$SCRIPT_DIR/Beacon.swift" \
   -o "$APP_DIR/Contents/MacOS/Beacon"
 
